@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="__LANG__" dir="__DIR__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+
+<script src="presentation.config.js"></script>
+
+<link rel="stylesheet" href="styles/theme.css">
+<link rel="stylesheet" href="styles/reset.css">
+<link rel="stylesheet" href="styles/layouts.css">
+<link rel="stylesheet" href="styles/runtime.css">
+<!-- LIVE-EDIT-BLOCK:START (removed by the scaffold unless --live-edit) -->
+<link rel="stylesheet" href="styles/live-edit.css">
+<!-- LIVE-EDIT-BLOCK:END -->
+<link rel="stylesheet" href="styles/print.css">
+<link rel="stylesheet" href="styles/custom.css">
+</head>
+<body>
+
+<a class="skip-link" href="#deck">Skip to the deck</a>
+
+<!--
+  Each direct child of <deck-stage> is one slide.
+    data-id      stable key — speaker notes and session state hang off it
+    data-label   short name shown in the rail and the presenter console
+    data-section optional grouping shown in the presenter console
+    data-screen  only on slides that drive the interactive prototype
+  Slides stay mounted while inactive, so embedded state survives navigation.
+-->
+<deck-stage id="deck" width="__CANVAS_W__" height="__CANVAS_H__">
+
+  <!-- ── Title ────────────────────────────────────────────────────── -->
+  <section class="slide slide--center" data-id="cover" data-label="Title" data-section="Open">
+    <div class="stack stack--loose">
+      <p class="eyebrow">Replace this eyebrow</p>
+      <h1 class="title-xl">A title that states the argument, not the topic</h1>
+      <p class="subtitle">One sentence of context: who this is for and what they will get.</p>
+    </div>
+    <div class="slide__footer"><span>Presenter name</span><span>Date · Venue</span></div>
+  </section>
+
+  <!-- ── Section divider ──────────────────────────────────────────── -->
+  <section class="slide slide--center slide--alt" data-id="section-01" data-label="Section — Context" data-section="Context">
+    <div class="stack">
+      <p class="eyebrow">01</p>
+      <h2 class="title">Where we are today</h2>
+    </div>
+  </section>
+
+  <!-- ── Text + visual ────────────────────────────────────────────── -->
+  <section class="slide slide--middle" data-id="problem" data-label="The problem" data-section="Context">
+    <div class="split split--text-first">
+      <div class="stack">
+        <p class="eyebrow">The problem</p>
+        <h2 class="title-sm">Say the one thing this slide is for</h2>
+        <p class="body">Supporting sentence. Keep it to what the audience cannot get from your voice alone.</p>
+      </div>
+      <figure class="figure">
+        <img src="assets/placeholder-16x9.svg" alt="Describe what the image shows and why it matters" width="720" height="405">
+        <figcaption class="caption">Caption: what to look at, and what it means.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── Large statement ──────────────────────────────────────────── -->
+  <section class="slide slide--center" data-id="insight" data-label="Key insight" data-section="Insight">
+    <blockquote class="quote">The insight, in the fewest words that still carry it.</blockquote>
+    <p class="caption">Source or evidence for the claim.</p>
+  </section>
+
+  <!-- ── Three-part structure ─────────────────────────────────────── -->
+  <section class="slide" data-id="approach" data-label="Approach" data-section="Solution">
+    <div class="stack">
+      <p class="eyebrow">Approach</p>
+      <h2 class="title-sm">Three moves</h2>
+    </div>
+    <div class="process">
+      <div class="process__step" data-current>
+        <p class="process__index">01</p>
+        <h3 class="process__title">First move</h3>
+        <p class="caption">What happens and why it comes first.</p>
+      </div>
+      <div class="process__step">
+        <p class="process__index">02</p>
+        <h3 class="process__title">Second move</h3>
+        <p class="caption">What changes as a result.</p>
+      </div>
+      <div class="process__step">
+        <p class="process__index">03</p>
+        <h3 class="process__title">Third move</h3>
+        <p class="caption">Where it lands.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTOTYPE-BLOCK:START (removed by the scaffold unless --prototype) -->
+  <!-- ── Interactive prototype ────────────────────────────────────── -->
+  <section class="slide slide--middle" data-id="prototype-demo" data-label="Live prototype" data-section="Solution" data-screen="step-one">
+    <div class="split split--text-first" style="--split-align: center">
+      <div class="stack">
+        <p class="eyebrow">Live prototype</p>
+        <h2 class="title-sm">Show the thing working</h2>
+        <p class="body">Enter the demo with the question it answers, and leave with the answer said out loud.</p>
+        <p class="caption">If the prototype cannot load, the static capture below takes its place automatically.</p>
+      </div>
+      <div class="prototype-frame" data-prototype-frame style="--prototype-w: 780px; --prototype-h: 520px">
+        <img class="prototype-fallback" src="assets/prototype-fallback.svg" alt="Static capture of the prototype's first screen">
+      </div>
+    </div>
+  </section>
+  <!-- PROTOTYPE-BLOCK:END -->
+
+  <!-- ── Metrics ──────────────────────────────────────────────────── -->
+  <section class="slide slide--middle" data-id="results" data-label="Results" data-section="Outcome">
+    <div class="stack">
+      <p class="eyebrow">Results</p>
+      <h2 class="title-sm">What changed</h2>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <p class="metric__value">00%</p>
+        <p class="metric__label">What this measures</p>
+        <p class="metric__note">Baseline and period.</p>
+      </div>
+      <div class="metric">
+        <p class="metric__value">0.0×</p>
+        <p class="metric__label">What this measures</p>
+        <p class="metric__note">Baseline and period.</p>
+      </div>
+      <div class="metric">
+        <p class="metric__value">000</p>
+        <p class="metric__label">What this measures</p>
+        <p class="metric__note">Baseline and period.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Closing ──────────────────────────────────────────────────── -->
+  <section class="slide slide--center slide--alt" data-id="close" data-label="Close" data-section="Close">
+    <div class="stack stack--loose">
+      <h2 class="title">The ask, in one line</h2>
+      <p class="lede">What you want the audience to do next, and by when.</p>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script src="content/notes.js"></script>
+<script src="runtime/deck-stage.js"></script>
+<script src="runtime/presenter-sync.js"></script>
+<!-- PROTOTYPE-BLOCK:START -->
+<script src="runtime/prototype-bridge.js"></script>
+<!-- PROTOTYPE-BLOCK:END -->
+<!-- LIVE-EDIT-BLOCK:START -->
+<script src="runtime/live-edit.js"></script>
+<!-- LIVE-EDIT-BLOCK:END -->
+</body>
+</html>

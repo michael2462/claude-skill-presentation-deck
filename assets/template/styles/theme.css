@@ -1,0 +1,120 @@
+/* ============================================================
+   theme.css — the ONLY file you should need to touch to give a
+   presentation its own visual identity.
+
+   Everything here is a neutral, deliberately plain default: a light
+   editorial base that reads well on a projector and prints cleanly.
+   It is a starting point, not a house style. Replace the values with
+   the direction you defined for THIS presentation (see the skill's
+   references/presentation-design-guidelines.md, "Visual direction").
+
+   The canvas is 1920x1080 by default, so sizes are expressed in the
+   canvas's own pixels. At that size, ~22px is the smallest text that
+   stays legible for a viewer 8 screen-heights away; the scale below
+   never goes under 24px.
+   ============================================================ */
+
+:root {
+  /* ── Color ─────────────────────────────────────────────────── */
+  --color-bg:            #FFFFFF;
+  --color-bg-alt:        #F5F5F4;   /* section dividers, full-bleed panels */
+  --color-surface:       #F0F0EF;   /* cards, wells */
+  --color-ink:           #18181B;   /* primary text */
+  --color-ink-muted:     #52525B;   /* secondary text */
+  --color-ink-subtle:    #83838C;   /* captions, metadata */
+  --color-rule:          rgba(24, 24, 27, 0.14);
+  --color-accent:        #2F6FED;
+  --color-accent-ink:    #FFFFFF;
+  --color-accent-soft:   rgba(47, 111, 237, 0.10);
+  --color-positive:      #1F7A4D;
+  --color-critical:      #B4453A;
+
+  /* Data visualization: ordered, distinguishable without relying on hue
+     alone (vary shape/label/position too — see the guidelines). */
+  --series-1: #2F6FED;
+  --series-2: #1F7A4D;
+  --series-3: #B4453A;
+  --series-4: #7A5AC7;
+  --series-5: #A8761F;
+  --series-muted: #C7C7CC;
+
+  /* ── Typography ────────────────────────────────────────────── */
+  /* Two families at most. Swap for the presentation's real type. */
+  --font-display: "Georgia", "Iowan Old Style", "Times New Roman", serif;
+  --font-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-display: 132px;
+  --text-h1:       96px;
+  --text-h2:       68px;
+  --text-h3:       48px;
+  --text-lead:     38px;
+  --text-body:     30px;
+  --text-small:    26px;
+  --text-caption:  24px;   /* legibility floor — do not go below */
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    700;
+
+  --leading-tight: 1.06;
+  --leading-snug:  1.22;
+  --leading-body:  1.45;
+  --tracking-tight: -0.02em;
+  --tracking-wide:   0.18em;
+
+  --measure: 22ch;          /* headline line length */
+  --measure-body: 46ch;     /* body line length */
+
+  /* ── Space (8px grid) ──────────────────────────────────────── */
+  --space-1:   8px;
+  --space-2:  16px;
+  --space-3:  24px;
+  --space-4:  32px;
+  --space-5:  48px;
+  --space-6:  64px;
+  --space-7:  96px;
+  --space-8: 128px;
+
+  --slide-margin-x: 128px;  /* safe margins — nothing important outside */
+  --slide-margin-y:  96px;
+  --grid-columns: 12;
+  --grid-gutter: var(--space-4);
+
+  /* ── Surface treatment ─────────────────────────────────────── */
+  --radius-sm:  6px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+  --border-width: 1px;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.10);
+
+  /* ── Motion (restraint by default) ─────────────────────────── */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --easing: cubic-bezier(.2, .7, .3, 1);
+
+  /* ── Runtime chrome (thumbnail rail, overlay, presenter accents) ── */
+  --deck-letterbox: #0B0B0C;   /* bars around the canvas */
+  --deck-canvas-bg: var(--color-bg);
+  --deck-ui-accent: var(--color-accent);
+  --deck-ui-font: var(--font-body);
+}
+
+/* Optional dark variant. Set <html data-theme="dark"> to use it, or delete
+   it if the presentation only ships one mode. */
+:root[data-theme="dark"] {
+  --color-bg:         #101013;
+  --color-bg-alt:     #17171C;
+  --color-surface:    #1D1D23;
+  --color-ink:        #F4F4F5;
+  --color-ink-muted:  #B6B6BE;
+  --color-ink-subtle: #8A8A93;
+  --color-rule:       rgba(244, 244, 245, 0.16);
+  --color-accent:     #6E9BFF;
+  --color-accent-ink: #101013;
+  --color-accent-soft: rgba(110, 155, 255, 0.14);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --deck-letterbox: #000;
+}

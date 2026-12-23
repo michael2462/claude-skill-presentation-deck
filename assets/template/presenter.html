@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="__LANG__" dir="__DIR__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ · Presenter</title>
+<link rel="stylesheet" href="styles/presenter.css">
+<script src="presentation.config.js"></script>
+</head>
+<body class="disconnected">
+
+  <header class="topbar">
+    <div class="counter"><span id="cur">—</span><span class="of">/</span><span class="total" id="total">—</span></div>
+    <div class="slide-id">
+      <div class="label" id="label">—</div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <button class="pill" id="mirrorToggle" title="Show or hide the live deck mirror">Mirror</button>
+    <div class="pill status" id="status">Waiting…</div>
+    <div class="timer-group">
+      <button class="timer" id="timer" title="Click to start / pause (T)">00:00</button>
+      <button class="timer-mini" id="timerReset" title="Reset the timer">Reset</button>
+      <button class="timer-mini" id="timerMode" title="Elapsed time or time remaining">Elapsed</button>
+    </div>
+  </header>
+
+  <section class="empty">
+    <h1>Open the deck first.</h1>
+    <p>This is the presenter console. Open the deck in another window — usually <code>http://localhost:8000/</code> — then come back here. The two windows find each other automatically over a BroadcastChannel; no server round-trip involved.</p>
+    <p>Once connected, <code>←</code> / <code>→</code> in either window moves both. Notes appear here, slides advance there.</p>
+  </section>
+
+  <main>
+    <section class="notes-pane">
+      <div class="now">
+        <div class="now-head">
+          <div class="eyebrow">Now</div>
+          <div class="edit-meta">
+            <span class="edited-badge">edited</span>
+            <button class="revert-btn" id="revertBtn" title="Revert this note to the one in the deck file">revert</button>
+          </div>
+        </div>
+        <div class="note-body" id="note" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Speaker note for the current slide">—</div>
+      </div>
+      <div class="next-strip">
+        <span class="k">Next</span>
+        <span class="v" id="nextLabel">—</span>
+        <span class="n" id="nextNote"></span>
+      </div>
+    </section>
+
+    <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0"
+         aria-label="Resize notes and mirror panes — arrow keys adjust, double-click resets"></div>
+
+    <section class="mirror-pane">
+      <div class="mirror-head">
+        <span>Mirror — view only</span>
+        <span class="meta">drive from this window</span>
+      </div>
+      <div class="mirror-wrap">
+        <iframe class="mirror-frame" id="mirrorFrame" title="Live mirror of the current slide"></iframe>
+        <div class="mirror-fallback" id="mirrorFallback">
+          The mirror could not load the deck. Check that the deck is being served over HTTP
+          and that <code>files.deck</code> in <code>presentation.config.js</code> matches the deck's filename.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controls">
+    <button id="prevBtn"><span class="keyhint">←</span>Previous</button>
+    <button id="resetBtn"><span class="keyhint">R</span>Reset</button>
+    <label class="jump" title="Type a slide number and press Enter">
+      <span class="keyhint">Go</span>
+      <input id="jumpInput" type="number" min="1" step="1" inputmode="numeric" aria-label="Go to slide number">
+    </label>
+    <button id="copyBtn">Copy notes</button>
+    <button id="exportBtn">Export notes</button>
+    <button id="clearBtn" title="Drop every note edit back to the deck's own text">Clear edits</button>
+    <button id="nextBtn" class="primary">Next<span class="keyhint" style="margin-left:6px;margin-right:0">→</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="runtime/presenter-console.js"></script>
+</body>
+</html>

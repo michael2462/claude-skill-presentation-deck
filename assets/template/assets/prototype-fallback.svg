@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" role="img" aria-label="Static capture of the prototype">
+  <rect width="780" height="520" fill="#1B1D22"/>
+  <rect x="0" y="0" width="780" height="48" fill="#24272E"/>
+  <circle cx="26" cy="24" r="6" fill="#3A3F48"/><circle cx="46" cy="24" r="6" fill="#3A3F48"/><circle cx="66" cy="24" r="6" fill="#3A3F48"/>
+  <rect x="40" y="110" width="180" height="14" rx="7" fill="#3A3F48"/>
+  <rect x="40" y="150" width="420" height="26" rx="8" fill="#4A505B"/>
+  <rect x="40" y="215" width="700" height="52" rx="10" fill="#24272E" stroke="#31353E"/>
+  <rect x="40" y="285" width="700" height="52" rx="10" fill="#24272E" stroke="#31353E"/>
+  <rect x="40" y="355" width="340" height="52" rx="10" fill="#24272E" stroke="#31353E"/>
+  <rect x="600" y="440" width="140" height="44" rx="10" fill="#4A505B"/>
+  <text x="390" y="500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#6B7280">replace with a capture of your prototype</text>
+</svg>

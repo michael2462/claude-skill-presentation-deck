@@ -1,0 +1,52 @@
+/* ============================================================
+   runtime.css — styles the runtime needs on the page itself
+   (everything the deck-stage component draws lives inside its own
+   shadow root and is themed through the --deck-* tokens).
+   ============================================================ */
+
+/* Every direct child of <deck-stage> is a slide. The component positions
+   and scales them; this just gives them a predictable box. */
+deck-stage > * {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Skip link for keyboard users landing on the deck. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2147483600;
+  padding: 12px 20px;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+.skip-link:focus { left: 0; }
+
+/* ── Live prototype overlay ────────────────────────────────── */
+/* Positioned by runtime/prototype-bridge.js over the active slide's
+   [data-prototype-frame]. Fixed, not inside the scaled canvas, so the
+   iframe renders at device pixel density instead of being scaled up. */
+.prototype-overlay {
+  position: fixed;
+  z-index: 2147481000;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  transition: opacity var(--duration-base) var(--easing);
+}
+.prototype-overlay[hidden] { display: none; }
+.prototype-overlay.is-loading { opacity: 0.55; }
+.prototype-overlay.is-degraded { display: none; }
+.prototype-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media print {
+  .prototype-overlay { display: none !important; }
+  .skip-link { display: none !important; }
+}

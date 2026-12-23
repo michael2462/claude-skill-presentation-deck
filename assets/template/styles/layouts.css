@@ -1,0 +1,220 @@
+/* ============================================================
+   layouts.css — structural slide primitives.
+
+   These are LAYOUT patterns, not a look. They set structure, rhythm and
+   safe margins and read all of their color/type/space from theme.css, so
+   restyling a deck means editing tokens, not this file.
+
+   Compose them: <section class="slide slide--center"> + .stack + .split.
+   Add project-specific classes in styles/custom.css rather than editing
+   these, so the primitives stay predictable.
+   ============================================================ */
+
+/* ── Slide shell ───────────────────────────────────────────── */
+.slide {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  padding: var(--slide-margin-y) var(--slide-margin-x);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+.slide--center      { align-content: center; }
+.slide--middle      { align-content: center; justify-items: start; }
+.slide--alt         { background: var(--color-bg-alt); }
+.slide--accent      { background: var(--color-accent); color: var(--color-accent-ink); }
+.slide--accent .eyebrow, .slide--accent .caption { color: inherit; opacity: 0.82; }
+.slide--invert      { background: #101013; color: #F4F4F5; }
+.slide--invert .caption, .slide--invert .eyebrow { color: rgba(244,244,245,0.72); }
+.slide--bleed       { padding: 0; }
+
+/* ── Type roles ────────────────────────────────────────────── */
+.eyebrow {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-subtle);
+}
+.title-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  max-width: var(--measure);
+  text-wrap: balance;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  max-width: var(--measure);
+  text-wrap: balance;
+}
+.title-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--leading-snug);
+  max-width: var(--measure);
+  text-wrap: balance;
+}
+.subtitle {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+  max-width: var(--measure-body);
+}
+.lede {
+  font-size: var(--text-lead);
+  line-height: var(--leading-snug);
+  max-width: var(--measure-body);
+  text-wrap: pretty;
+}
+.body   { font-size: var(--text-body); max-width: var(--measure-body); text-wrap: pretty; }
+.small  { font-size: var(--text-small); }
+.caption {
+  font-size: var(--text-caption);
+  line-height: 1.35;
+  color: var(--color-ink-subtle);
+  max-width: 52ch;
+}
+.muted  { color: var(--color-ink-muted); }
+.rule   { height: 1px; background: var(--color-rule); border: 0; }
+
+/* ── Stacks & grids ────────────────────────────────────────── */
+.stack { display: grid; gap: var(--gap, var(--space-3)); align-content: start; justify-items: start; }
+.stack--tight { --gap: var(--space-2); }
+.stack--loose { --gap: var(--space-5); }
+
+.split {
+  display: grid;
+  grid-template-columns: var(--split, 1fr 1fr);
+  gap: var(--space-7);
+  align-items: var(--split-align, center);
+}
+.split--text-first { --split: 1.1fr 0.9fr; }
+.split--visual-first { --split: 0.9fr 1.1fr; }
+.split--top { --split-align: start; }
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+/* ── Metrics / KPI ─────────────────────────────────────────── */
+.metrics { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--space-6); }
+.metric { display: grid; gap: var(--space-1); }
+.metric__value {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+.metric__label { font-size: var(--text-small); color: var(--color-ink-muted); }
+.metric__note  { font-size: var(--text-caption); color: var(--color-ink-subtle); }
+
+/* ── Process / timeline ────────────────────────────────────── */
+.process { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-4); align-items: start; }
+.process__step { display: grid; gap: var(--space-2); padding-top: var(--space-3); border-top: 3px solid var(--color-rule); }
+.process__step[data-current] { border-top-color: var(--color-accent); }
+.process__index { font-size: var(--text-caption); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); color: var(--color-ink-subtle); }
+.process__title { font-size: var(--text-h3); line-height: var(--leading-snug); }
+
+.timeline { display: grid; gap: var(--space-4); }
+.timeline__item { display: grid; grid-template-columns: minmax(140px, auto) 1fr; gap: var(--space-4); align-items: baseline; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-rule); }
+.timeline__when { font-size: var(--text-small); font-weight: var(--weight-bold); color: var(--color-ink-subtle); font-variant-numeric: tabular-nums; }
+.timeline__what { font-size: var(--text-lead); line-height: var(--leading-snug); }
+
+/* ── Quote ─────────────────────────────────────────────────── */
+.quote {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--leading-snug);
+  max-width: 28ch;
+  text-wrap: pretty;
+}
+.quote__attribution { font-size: var(--text-small); color: var(--color-ink-muted); }
+
+/* ── Figures, screenshots, full-bleed ──────────────────────── */
+.figure { display: grid; gap: var(--space-2); justify-items: start; }
+.figure img { border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.figure--framed img { border: var(--border-width) solid var(--color-rule); }
+
+.full-bleed { position: absolute; inset: 0; }
+.full-bleed img, .full-bleed video { width: 100%; height: 100%; object-fit: cover; }
+.full-bleed__caption {
+  position: absolute;
+  left: var(--slide-margin-x);
+  bottom: var(--slide-margin-y);
+  right: var(--slide-margin-x);
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(0,0,0,0.55);
+}
+
+.screenshot { position: relative; display: inline-block; }
+.screenshot img { border-radius: var(--radius-sm); border: var(--border-width) solid var(--color-rule); }
+/* Draw attention to the part of the UI you are actually talking about. */
+.screenshot__focus {
+  position: absolute;
+  border: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 9999px rgba(255, 255, 255, 0.62);
+}
+:root[data-theme="dark"] .screenshot__focus { box-shadow: 0 0 0 9999px rgba(16, 16, 19, 0.66); }
+
+/* ── Data visualization container ──────────────────────────── */
+.chart { display: grid; gap: var(--space-3); }
+.chart__takeaway { font-size: var(--text-lead); line-height: var(--leading-snug); max-width: var(--measure-body); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-caption); color: var(--color-ink-muted); }
+.legend__item { display: inline-flex; align-items: center; gap: var(--space-1); }
+.legend__swatch { width: 18px; height: 18px; border-radius: 4px; background: var(--series-1); }
+
+/* ── Prototype anchor ──────────────────────────────────────── */
+/* The live iframe is positioned over this box by prototype-bridge.js.
+   The fallback image inside stays visible when the prototype is off,
+   in the presenter mirror, or if the prototype fails to load. */
+.prototype-frame {
+  position: relative;
+  width: var(--prototype-w, 440px);
+  height: var(--prototype-h, 900px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+.prototype-frame img.prototype-fallback { width: 100%; height: 100%; object-fit: cover; }
+.prototype-frame.is-live img.prototype-fallback { visibility: hidden; }
+.prototype-frame.is-static.is-live img.prototype-fallback { visibility: visible; }
+
+/* ── Slide furniture ───────────────────────────────────────── */
+.slide__footer {
+  position: absolute;
+  left: var(--slide-margin-x);
+  right: var(--slide-margin-x);
+  bottom: calc(var(--slide-margin-y) / 2);
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+/* ── Direction ─────────────────────────────────────────────── */
+/* Layout uses logical properties, so RTL comes from <html dir="rtl">
+   alone. These are the few places that need an explicit mirror. */
+[dir="rtl"] .timeline__item { direction: rtl; }
+[dir="rtl"] .full-bleed__caption { text-align: right; }

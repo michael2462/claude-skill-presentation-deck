@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype adapter (example)</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #14151A;
+    color: #F4F4F6;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 100%;
+  }
+  .screen { display: grid; align-content: center; gap: 14px; padding: 40px 28px; }
+  .step { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #8A8A97; font-weight: 700; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0; }
+  p { font-size: 16px; line-height: 1.5; color: #C2C2CC; margin: 0; }
+  .bar { display: flex; gap: 10px; padding: 20px 24px 28px; }
+  button {
+    flex: 1; font: inherit; font-weight: 600; font-size: 16px;
+    padding: 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+    background: #2F6FED; color: #fff; cursor: pointer;
+  }
+  button.secondary { background: transparent; color: #C2C2CC; }
+  button:disabled { opacity: 0.4; cursor: default; }
+</style>
+</head>
+<body>
+  <main class="screen" id="screen">
+    <span class="step" id="step">—</span>
+    <h1 id="title">—</h1>
+    <p id="text">—</p>
+  </main>
+  <div class="bar">
+    <button class="secondary" id="backBtn" type="button">Back</button>
+    <button id="nextBtn" type="button">Continue</button>
+  </div>
+
+<script>
+/*
+ * Example prototype adapter — the smallest thing that speaks the deck's
+ * prototype contract. Replace the SCREENS list and the rendering with your
+ * real application (React, Vue, plain DOM, anything): only the messaging
+ * block at the bottom has to be preserved.
+ *
+ * Receives:  deck:navigate {screen, direction} · deck:reset · deck:request-state
+ * Sends:     prototype:ready · prototype:state · prototype:user-navigation ·
+ *            prototype:error
+ *
+ * Rules that keep the two sides from fighting:
+ *  1. Only a REAL user interaction may emit prototype:user-navigation.
+ *     Programmatic navigation (from deck:navigate) emits prototype:state.
+ *  2. Never navigate the parent directly; post a message and let the deck decide.
+ *  3. If a requested screen is impossible, say so with prototype:error
+ *     instead of guessing — the deck will reload you at the right screen.
+ */
+const SCREENS = [
+  { id: 'step-one',   title: 'First screen',  text: 'Whatever your prototype shows first.' },
+  { id: 'step-two',   title: 'Second screen', text: 'The next state in the flow.' },
+  { id: 'step-three', title: 'Third screen',  text: 'And where the flow ends up.' },
+];
+
+const params = new URLSearchParams(location.search);
+let index = Math.max(0, SCREENS.findIndex((s) => s.id === params.get('screen')));
+
+const el = {
+  step: document.getElementById('step'),
+  title: document.getElementById('title'),
+  text: document.getElementById('text'),
+  next: document.getElementById('nextBtn'),
+  back: document.getElementById('backBtn'),
+};
+
+function paint() {
+  const s = SCREENS[index];
+  el.step.textContent = 'Step ' + (index + 1) + ' of ' + SCREENS.length;
+  el.title.textContent = s.title;
+  el.text.textContent = s.text;
+  el.next.disabled = index >= SCREENS.length - 1;
+  el.back.disabled = index <= 0;
+}
+
+function post(type, extra) {
+  try { parent.postMessage(Object.assign({ type, screen: SCREENS[index].id }, extra || {}), '*'); } catch (e) {}
+}
+
+/** Programmatic move — the deck asked for it, so report it passively. */
+function goTo(id) {
+  const i = SCREENS.findIndex((s) => s.id === id);
+  if (i < 0) { post('prototype:error', { screen: id, reason: 'unknown-screen' }); return; }
+  index = i;
+  paint();
+  post('prototype:state');
+}
+
+/** User move — this is the only path allowed to drive the deck. */
+function userGo(delta) {
+  const i = index + delta;
+  if (i < 0 || i >= SCREENS.length) return;
+  index = i;
+  paint();
+  post('prototype:user-navigation');
+}
+
+el.next.addEventListener('click', (e) => { if (e.isTrusted) userGo(1); });
+el.back.addEventListener('click', (e) => { if (e.isTrusted) userGo(-1); });
+
+window.addEventListener('message', (e) => {
+  const d = e.data;
+  if (!d || !d.type) return;
+  if (d.type === 'deck:navigate' && d.screen) {
+    if (d.direction === 'next' && SCREENS[index + 1] && SCREENS[index + 1].id === d.screen) goTo(d.screen);
+    else goTo(d.screen);
+  } else if (d.type === 'deck:reset') {
+    index = 0; paint(); post('prototype:state');
+  } else if (d.type === 'deck:request-state') {
+    post('prototype:state');
+  }
+});
+
+paint();
+post('prototype:ready');
+</script>
+</body>
+</html>

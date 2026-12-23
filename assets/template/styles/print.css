@@ -1,0 +1,47 @@
+/* ============================================================
+   print.css — Print / Save as PDF.
+
+   deck-stage.js injects the @page rule (sized from the canvas) and lays
+   every slide out in document flow, one per page. This file covers the
+   page-level bits: hiding UI that is not part of the deck and making
+   sure backgrounds and images survive the print pipeline.
+
+   Workflow: Ctrl/Cmd+P -> Destination "Save as PDF" -> Margins: None ->
+   Background graphics: on.
+   ============================================================ */
+
+@media print {
+  html, body {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Print colors as designed rather than as the browser's ink-saving
+     approximation — a deck's backgrounds carry meaning. */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Presenter-only and edit-mode chrome never belongs in the PDF. */
+  .edit-status,
+  .prototype-overlay,
+  .skip-link,
+  [data-print-hidden] {
+    display: none !important;
+  }
+
+  /* Interactive prototypes cannot print. Show the static fallback. */
+  .prototype-frame img.prototype-fallback { visibility: visible !important; }
+
+  /* Slides that are skipped in this session are omitted (deck-stage.js
+     handles the page-break bookkeeping so no blank sheet is emitted). */
+  [data-deck-skip] { display: none !important; }
+
+  /* Long-form notes appendix, if the deck includes one. */
+  .print-notes { display: block !important; page-break-before: always; }
+}
+
+/* On screen the notes appendix is hidden; it exists for handout PDFs. */
+.print-notes { display: none; }

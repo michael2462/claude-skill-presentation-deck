@@ -1,0 +1,8 @@
+/* ============================================================
+   custom.css — presentation-specific styles.
+
+   theme.css holds the tokens; layouts.css holds the structural
+   primitives. Anything that only makes sense for THIS presentation —
+   a bespoke slide, a one-off diagram, a brand flourish — belongs here,
+   so the shared files stay predictable when the template is updated.
+   ============================================================ */

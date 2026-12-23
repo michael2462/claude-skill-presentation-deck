@@ -1,0 +1,67 @@
+/* live-edit.css — chrome for the optional edit mode (runtime/live-edit.js). */
+
+.edit-status {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483400;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(16, 16, 18, 0.94);
+  color: #fff;
+  border-radius: 999px;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.edit-status[hidden] { display: none; }
+.edit-status .live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+}
+.edit-status .sep { width: 1px; height: 14px; background: rgba(255,255,255,0.22); }
+.edit-status kbd {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.14);
+}
+.edit-status .count { color: rgba(255,255,255,0.72); font-variant-numeric: tabular-nums; }
+.edit-status .revert-all {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.edit-status .revert-all:hover { background: rgba(255,255,255,0.12); }
+
+/* Editable targets are only marked while edit mode is on, so the audience
+   never sees editing affordances during a talk. */
+body.edit-mode [data-edit-fp] {
+  outline: 1px dashed rgba(47, 111, 237, 0.45);
+  outline-offset: 4px;
+  border-radius: 3px;
+  cursor: text;
+}
+body.edit-mode [data-edit-fp]:hover { outline-color: rgba(47, 111, 237, 0.8); }
+body.edit-mode [data-edit-fp]:focus {
+  outline: 2px solid var(--color-accent, #2F6FED);
+  outline-offset: 4px;
+  background: rgba(47, 111, 237, 0.06);
+}
+body.edit-mode [data-edit-fp].is-edited { outline-style: solid; outline-color: rgba(31, 122, 77, 0.7); }
+
+@media print {
+  .edit-status { display: none !important; }
+  body.edit-mode [data-edit-fp] { outline: none !important; background: none !important; }
+}

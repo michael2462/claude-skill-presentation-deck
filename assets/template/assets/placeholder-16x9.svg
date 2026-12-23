@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Placeholder image">
+  <rect width="1280" height="720" fill="#EDEDEB"/>
+  <rect x="0.5" y="0.5" width="1279" height="719" fill="none" stroke="#D0D0CC"/>
+  <path d="M0 720L440 300l260 240 180-140 400 320z" fill="#DCDCD8"/>
+  <circle cx="980" cy="180" r="70" fill="#DCDCD8"/>
+  <text x="640" y="670" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#8A8A85">replace with a real image</text>
+</svg>
